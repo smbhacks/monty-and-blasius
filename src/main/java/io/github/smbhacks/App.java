@@ -11,7 +11,7 @@ public class App extends JFrame
 {
     private CardLayout cardLayout = new CardLayout();
     private GameEngine gameEngine = new GameEngine();
-    private GamePanel gamePanel = new GamePanel(gameEngine);
+    private GameCard gameCard = new GameCard(gameEngine);
     private JPanel mainPanel = new JPanel(cardLayout);
     public App()
     {
@@ -32,20 +32,18 @@ public class App extends JFrame
         mb.add(mHelp);
         setJMenuBar(mb);
 
-        mainPanel.add(new MainMenuPanel(
-            this::switchToGamePanel,
+        mainPanel.add(new MainMenuCard(
+            this::switchToGameCard,
             () -> System.exit(0),
             () -> System.exit(0)
         ), "MainMenu");
-        mainPanel.add(gamePanel, "Game");
+        mainPanel.add(gameCard, "Game");
         cardLayout.show(mainPanel, "MainMenu");
         add(mainPanel);
     }
-    private void switchToGamePanel() {
+    private void switchToGameCard() {
         gameEngine.startNewGame();
-
-        Thread gamePanelThread = new Thread(gamePanel);
-        gamePanelThread.start();
+        gameCard.startCardThread();
         cardLayout.show(mainPanel, "Game");
     }
     public static void main(String[] args)

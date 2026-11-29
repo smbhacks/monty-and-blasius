@@ -6,8 +6,7 @@ import java.awt.image.BufferedImage;
 
 import javax.swing.JPanel;
 
-public class GamePanel extends JPanel implements Runnable {
-    private AudioPlayer bgmPlayer = new AudioPlayer();
+public class Dogs2dPanel extends JPanel {
     private GameEngine gameEngine;
     private int baseMontyX;
     private int baseBlasiusX;
@@ -27,7 +26,7 @@ public class GamePanel extends JPanel implements Runnable {
         static public BufferedImage affection;
     }
 
-    public GamePanel(GameEngine gameEngine) {
+    public Dogs2dPanel(GameEngine gameEngine) {
         this.gameEngine = gameEngine;
         setDoubleBuffered(true);
         loadResources();
@@ -46,22 +45,6 @@ public class GamePanel extends JPanel implements Runnable {
         }
     }
     @Override
-    public void run() {
-        bgmPlayer.load("/audio/handthatrocksthecradle.wav");
-        bgmPlayer.playOnce();
-        while (gameEngine.getState() == GameEngine.State.RUNNING) {
-            gameEngine.tick();
-            repaint();
-            try {
-                Thread.sleep(16);
-            } catch (InterruptedException e) {
-                Thread.currentThread().interrupt();
-                break;
-            }
-        }
-        bgmPlayer.stop();
-    }
-    @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
         if (gameEngine.getState() != GameEngine.State.RUNNING) {
@@ -69,8 +52,8 @@ public class GamePanel extends JPanel implements Runnable {
         }
         Graphics2D g2 = (Graphics2D)g.create();
 
-        baseMontyX = 2 * this.getWidth() / 10 - MontyImages.normal.getWidth() / 2;
-        baseBlasiusX = 5 * this.getWidth() / 10 - BlasiusImages.normal.getWidth() / 2;
+        baseMontyX = 1 * this.getWidth() / 4 - MontyImages.normal.getWidth() / 2;
+        baseBlasiusX = 3 * this.getWidth() / 4 - BlasiusImages.normal.getWidth() / 2;
         baseMontyY = this.getHeight() - MontyImages.normal.getHeight();
         baseBlasiusY = this.getHeight() - BlasiusImages.normal.getHeight();
 

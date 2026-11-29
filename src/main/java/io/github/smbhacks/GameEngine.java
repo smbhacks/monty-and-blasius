@@ -7,6 +7,7 @@ public class GameEngine {
     }
     private Dog Monty = new Monty();
     private Dog Blasius = new Blasius();
+    private Dog selectedDog;
     private State state = State.NOT_RUNNING;
 
     public void startNewGame() {
@@ -33,5 +34,13 @@ public class GameEngine {
     }
     public AttributeLevels getBlasiusAttributeLevels() {
         return Blasius.attributeLevels;
+    }
+    public void selectDog(String dogName) {
+        if(dogName.equals("Monty")) {
+            selectedDog = Monty;
+        }
+        if(dogName.equals("Blasius")) {
+            selectedDog = Blasius;
+        }
     }
 }

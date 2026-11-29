@@ -10,12 +10,12 @@ import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
-public class MainMenuPanel extends JPanel 
+public class MainMenuCard extends JPanel 
 {
     private final Color lightBlueColor = new Color(0xa0, 0xe4, 0xf1);
     private final Color darkGrayColor = new Color(0x40, 0x40, 0x40);
 
-    public MainMenuPanel(Runnable newGameAction, Runnable loadGameAction, Runnable exitAction)
+    public MainMenuCard(Runnable newGameAction, Runnable loadGameAction, Runnable exitAction)
     {
         super(new GridBagLayout());
         setBackground(lightBlueColor);

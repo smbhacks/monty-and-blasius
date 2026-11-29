@@ -1,0 +1,80 @@
+package io.github.smbhacks;
+
+import java.awt.Component;
+import java.awt.Dimension;
+import java.awt.Font;
+
+import javax.swing.BorderFactory;
+import javax.swing.Box;
+import javax.swing.BoxLayout;
+import javax.swing.DefaultListModel;
+import javax.swing.JButton;
+import javax.swing.JComboBox;
+import javax.swing.JLabel;
+import javax.swing.JList;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.ListSelectionModel;
+
+public class GameControlPanel extends JPanel {
+    private GameEngine gameEngine;
+    private JLabel statusText = new JLabel();
+
+    public GameControlPanel(GameEngine gameEngine) {
+        this.gameEngine = gameEngine;
+        setPreferredSize(new Dimension(300, 0));
+        setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
+        add(makeDogSelector());
+        add(makeActionList());
+        JList<String> itemList = makeItemList();       
+        JScrollPane itemScroll = new JScrollPane(itemList);
+        itemScroll.setBorder(BorderFactory.createCompoundBorder(
+            BorderFactory.createTitledBorder("Inventory"),
+            itemScroll.getBorder()
+        ));
+        itemList.setVisibleRowCount(10);
+        itemScroll.setMaximumSize(new Dimension(Integer.MAX_VALUE, itemScroll.getPreferredSize().height));
+        add(itemScroll);
+        add(makeUseBtn(itemList));
+
+        add(Box.createVerticalGlue()); //fills empty space and pushes the label down
+        statusText.setFont(new Font("Segoe UI", Font.PLAIN, 25));
+        add(statusText);
+    }
+    private JComboBox<String> makeDogSelector() {
+        JComboBox<String> dogSelect = new JComboBox<>(new String[] {"Monty", "Blasius"});
+        dogSelect.setMaximumSize(new Dimension(Integer.MAX_VALUE, dogSelect.getPreferredSize().height));
+        dogSelect.addActionListener(e -> {
+            String choice = (String)dogSelect.getSelectedItem();
+            gameEngine.selectDog(choice);
+        });
+        return dogSelect;     
+    } 
+    private JPanel makeActionList() {
+        JPanel actionsPanel = new JPanel();
+        actionsPanel.setLayout(new BoxLayout(actionsPanel, BoxLayout.Y_AXIS));
+        actionsPanel.setBorder(BorderFactory.createTitledBorder("Actions"));
+        JButton feedButton = new JButton("Feed");
+        feedButton.addActionListener(e -> System.out.println("Teszt"));
+        actionsPanel.add(feedButton);
+        return actionsPanel;
+    }
+    private JButton makeUseBtn(JList<String> itemList) {
+        JButton useButton = new JButton("Use");
+        useButton.addActionListener(e -> {
+            String item = itemList.getSelectedValue();
+        });
+        return useButton;
+    }
+    private JList<String> makeItemList() {
+        DefaultListModel<String> itemModel = new DefaultListModel<>();
+        itemModel.addElement("Ball");
+        itemModel.addElement("Treat");
+        JList<String> itemList = new JList<>(itemModel);
+        itemList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);      
+        return itemList;  
+    }
+    public void updateStatusText(String string) {
+        statusText.setText(string);
+    }
+}
