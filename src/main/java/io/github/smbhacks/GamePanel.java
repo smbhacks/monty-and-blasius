@@ -11,6 +11,8 @@ public class GamePanel extends JPanel implements Runnable {
     private GameEngine gameEngine;
     private int baseMontyX;
     private int baseBlasiusX;
+    private int baseMontyY;
+    private int baseBlasiusY;
     private static class MontyImages {
         static public BufferedImage normal;
     }
@@ -69,11 +71,13 @@ public class GamePanel extends JPanel implements Runnable {
 
         baseMontyX = 2 * this.getWidth() / 10 - MontyImages.normal.getWidth() / 2;
         baseBlasiusX = 5 * this.getWidth() / 10 - BlasiusImages.normal.getWidth() / 2;
+        baseMontyY = this.getHeight() - MontyImages.normal.getHeight();
+        baseBlasiusY = this.getHeight() - BlasiusImages.normal.getHeight();
 
         drawBothAttributeBars(g2);
         // for now draw dogs like this
-        g2.drawImage(MontyImages.normal, baseMontyX, this.getHeight() - MontyImages.normal.getHeight(), null);
-        g2.drawImage(BlasiusImages.normal, baseBlasiusX, this.getHeight() - BlasiusImages.normal.getHeight(), null);
+        g2.drawImage(MontyImages.normal, baseMontyX, baseMontyY, null);
+        g2.drawImage(BlasiusImages.normal, baseBlasiusX, baseBlasiusY, null);
         g2.dispose();
     }
     private void drawBothAttributeBars(Graphics2D g2) {
@@ -82,8 +86,8 @@ public class GamePanel extends JPanel implements Runnable {
         int barWidth = 200;
         int barHeight = 16;
         int barSpacing = 5;
-        drawAttributeBars(g2, baseMontyX + MontyImages.normal.getWidth() / 2 - barWidth / 2, 50, barWidth, barHeight, barSpacing, montyLevels);
-        drawAttributeBars(g2, baseBlasiusX + BlasiusImages.normal.getWidth() / 2 - barWidth / 2, 50, barWidth, barHeight, barSpacing, blasiusLevels);
+        drawAttributeBars(g2, baseMontyX + MontyImages.normal.getWidth() / 2 - barWidth / 2, baseMontyY - 5 * (barHeight + barSpacing) + 25, barWidth, barHeight, barSpacing, montyLevels);
+        drawAttributeBars(g2, baseBlasiusX + BlasiusImages.normal.getWidth() / 2 - barWidth / 2, baseBlasiusY - 5 * (barHeight + barSpacing) + 25, barWidth, barHeight, barSpacing, blasiusLevels);
     }
     private void drawAttributeBars(Graphics2D g2, int x, int y, int width, int height, int barSpacing, AttributeLevels levels) {
         drawStatusBar(g2, x, y, width, height, levels.hungerLevel);
