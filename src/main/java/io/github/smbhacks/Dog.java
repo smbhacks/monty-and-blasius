@@ -29,4 +29,6 @@ public abstract class Dog {
         barkLevel = 0.0;
         affectionLevel = 0.1;
     }
+
+    protected abstract String getState();
 }

@@ -9,6 +9,10 @@ import java.awt.CardLayout;
 
 public class App extends JFrame
 {
+    private CardLayout cardLayout = new CardLayout();
+    private GameEngine gameEngine = new GameEngine();
+    private GamePanel gamePanel = new GamePanel(gameEngine);
+    private JPanel mainPanel = new JPanel(cardLayout);
     public App()
     {
         super("Monty and Blasius");
@@ -28,17 +32,20 @@ public class App extends JFrame
         mb.add(mHelp);
         setJMenuBar(mb);
 
-        CardLayout cardLayout = new CardLayout();
-        GameEngine gameEngine = new GameEngine();
-        JPanel mainPanel = new JPanel(cardLayout);
         mainPanel.add(new MainMenuPanel(
-            () -> {gameEngine.startNewGame();cardLayout.show(mainPanel, "Game");},
-            () -> {gameEngine.loadGame(); cardLayout.show(mainPanel, "Game");},
+            this::switchToGamePanel,
+            () -> System.exit(0),
             () -> System.exit(0)
         ), "MainMenu");
-        mainPanel.add(new GamePanel(gameEngine), "Game");
+        mainPanel.add(gamePanel, "Game");
         cardLayout.show(mainPanel, "MainMenu");
         add(mainPanel);
+    }
+    private void switchToGamePanel() {
+        gameEngine.startNewGame();
+        Thread gamePanelThread = new Thread(gamePanel);
+        gamePanelThread.start();
+        cardLayout.show(mainPanel, "Game");
     }
     public static void main(String[] args)
     {

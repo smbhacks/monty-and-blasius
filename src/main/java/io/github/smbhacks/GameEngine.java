@@ -1,18 +1,31 @@
 package io.github.smbhacks;
 
 public class GameEngine {
+    public enum State {
+        NOT_RUNNING,
+        RUNNING
+    }
     private Dog Monty = new Monty();
     private Dog Blasius = new Blasius();
+    private State state = State.NOT_RUNNING;
 
     public void startNewGame() {
-        init();
+        initAndStart();
     }
     public void loadGame() {
-        init();
+        initAndStart();
     }
-
-    private void init() {
+    private void initAndStart() {
         Monty.init();
         Blasius.init();
+        state = State.RUNNING;
+    }
+    public void tick() {
+        if(state == State.RUNNING) {
+            System.out.println("Test");
+        }
+    }
+    public State getState() {
+        return state;
     }
 }

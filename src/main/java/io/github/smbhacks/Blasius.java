@@ -13,5 +13,10 @@ public class Blasius extends Dog {
 
     public void init() {
         super.init();
-    }    
+    }
+
+    @Override
+    protected String getState() {
+        return "normal";
+    }
 }
