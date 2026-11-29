@@ -34,11 +34,13 @@ public class GameControlPanel extends JPanel {
         ));
         itemList.setVisibleRowCount(10);
         itemScroll.setMaximumSize(new Dimension(Integer.MAX_VALUE, itemScroll.getPreferredSize().height));
+        itemScroll.setAlignmentX(CENTER_ALIGNMENT);
         add(itemScroll);
         add(makeUseBtn(itemList));
 
         add(Box.createVerticalGlue()); //fills empty space and pushes the label down
         statusText.setFont(new Font("Segoe UI", Font.PLAIN, 25));
+        statusText.setAlignmentX(CENTER_ALIGNMENT);
         add(statusText);
     }
     private JComboBox<String> makeDogSelector() {
@@ -48,6 +50,7 @@ public class GameControlPanel extends JPanel {
             String choice = (String)dogSelect.getSelectedItem();
             gameEngine.selectDog(choice);
         });
+        dogSelect.setAlignmentX(Component.CENTER_ALIGNMENT);
         return dogSelect;     
     } 
     private JPanel makeActionList() {
@@ -57,6 +60,7 @@ public class GameControlPanel extends JPanel {
         JButton feedButton = new JButton("Feed");
         feedButton.addActionListener(e -> System.out.println("Teszt"));
         actionsPanel.add(feedButton);
+        actionsPanel.setAlignmentX(Component.CENTER_ALIGNMENT);
         return actionsPanel;
     }
     private JButton makeUseBtn(JList<String> itemList) {
@@ -64,6 +68,7 @@ public class GameControlPanel extends JPanel {
         useButton.addActionListener(e -> {
             String item = itemList.getSelectedValue();
         });
+        useButton.setAlignmentX(Component.CENTER_ALIGNMENT);
         return useButton;
     }
     private JList<String> makeItemList() {
@@ -72,6 +77,7 @@ public class GameControlPanel extends JPanel {
         itemModel.addElement("Treat");
         JList<String> itemList = new JList<>(itemModel);
         itemList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);      
+        itemList.setAlignmentX(Component.CENTER_ALIGNMENT);
         return itemList;  
     }
     public void updateStatusText(String string) {
