@@ -43,6 +43,7 @@ public class App extends JFrame
     }
     private void switchToGamePanel() {
         gameEngine.startNewGame();
+
         Thread gamePanelThread = new Thread(gamePanel);
         gamePanelThread.start();
         cardLayout.show(mainPanel, "Game");

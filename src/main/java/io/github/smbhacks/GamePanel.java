@@ -7,6 +7,7 @@ import java.awt.image.BufferedImage;
 import javax.swing.JPanel;
 
 public class GamePanel extends JPanel implements Runnable {
+    private AudioPlayer bgmPlayer = new AudioPlayer();
     private GameEngine gameEngine;
     private static class MontyImages {
         static public BufferedImage normal;
@@ -30,6 +31,8 @@ public class GamePanel extends JPanel implements Runnable {
     }
     @Override
     public void run() {
+        bgmPlayer.load("/audio/handthatrocksthecradle.wav");
+        bgmPlayer.playOnce();
         while (gameEngine.getState() == GameEngine.State.RUNNING) {
             gameEngine.tick();
             repaint();
@@ -40,6 +43,7 @@ public class GamePanel extends JPanel implements Runnable {
                 break;
             }
         }
+        bgmPlayer.stop();
     }
     @Override
     protected void paintComponent(Graphics g) {
