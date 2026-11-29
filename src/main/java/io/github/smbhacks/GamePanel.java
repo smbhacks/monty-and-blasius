@@ -9,11 +9,20 @@ import javax.swing.JPanel;
 public class GamePanel extends JPanel implements Runnable {
     private AudioPlayer bgmPlayer = new AudioPlayer();
     private GameEngine gameEngine;
+    private int baseMontyX;
+    private int baseBlasiusX;
     private static class MontyImages {
         static public BufferedImage normal;
     }
     private static class BlasiusImages {
         static public BufferedImage normal;
+    }
+    private static class IconImages {
+        static public BufferedImage hunger;
+        static public BufferedImage boredom;
+        static public BufferedImage energy;
+        static public BufferedImage bark;
+        static public BufferedImage affection;
     }
 
     public GamePanel(GameEngine gameEngine) {
@@ -25,6 +34,11 @@ public class GamePanel extends JPanel implements Runnable {
         try {
             MontyImages.normal = ResourceLoader.loadImage("/images/monty/normal.png");
             BlasiusImages.normal = ResourceLoader.loadImage("/images/blasius/normal.png");
+            IconImages.hunger = ResourceLoader.loadImage("/images/icons/hunger.png");
+            IconImages.boredom = ResourceLoader.loadImage("/images/icons/boredom.png");
+            IconImages.energy = ResourceLoader.loadImage("/images/icons/energy.png");
+            IconImages.bark = ResourceLoader.loadImage("/images/icons/bark.png");
+            IconImages.affection = ResourceLoader.loadImage("/images/icons/affection.png");
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -52,8 +66,39 @@ public class GamePanel extends JPanel implements Runnable {
             return;
         }
         Graphics2D g2 = (Graphics2D)g.create();
-        g2.drawImage(MontyImages.normal, 2 * this.getWidth() / 10 - MontyImages.normal.getWidth() / 2, this.getHeight() - MontyImages.normal.getHeight(), null);
-        g2.drawImage(BlasiusImages.normal, 5 * this.getWidth() / 10 - BlasiusImages.normal.getWidth() / 2, this.getHeight() - BlasiusImages.normal.getHeight(), null);
+
+        baseMontyX = 2 * this.getWidth() / 10 - MontyImages.normal.getWidth() / 2;
+        baseBlasiusX = 5 * this.getWidth() / 10 - BlasiusImages.normal.getWidth() / 2;
+
+        drawBothAttributeBars(g2);
+        // for now draw dogs like this
+        g2.drawImage(MontyImages.normal, baseMontyX, this.getHeight() - MontyImages.normal.getHeight(), null);
+        g2.drawImage(BlasiusImages.normal, baseBlasiusX, this.getHeight() - BlasiusImages.normal.getHeight(), null);
         g2.dispose();
+    }
+    private void drawBothAttributeBars(Graphics2D g2) {
+        AttributeLevels montyLevels = gameEngine.getMontyAttributeLevels();
+        AttributeLevels blasiusLevels = gameEngine.getBlasiusAttributeLevels();
+        int barWidth = 200;
+        int barHeight = 16;
+        int barSpacing = 5;
+        drawAttributeBars(g2, baseMontyX + MontyImages.normal.getWidth() / 2 - barWidth / 2, 50, barWidth, barHeight, barSpacing, montyLevels);
+        drawAttributeBars(g2, baseBlasiusX + BlasiusImages.normal.getWidth() / 2 - barWidth / 2, 50, barWidth, barHeight, barSpacing, blasiusLevels);
+    }
+    private void drawAttributeBars(Graphics2D g2, int x, int y, int width, int height, int barSpacing, AttributeLevels levels) {
+        drawStatusBar(g2, x, y, width, height, levels.hungerLevel);
+        g2.drawImage(IconImages.hunger, x + width + 5, y, null);
+        drawStatusBar(g2, x, y + 1*height + 1*barSpacing, width, height, levels.boredomLevel);
+        g2.drawImage(IconImages.boredom, x + width + 5, y + 1*height + 1*barSpacing, null);
+        drawStatusBar(g2, x, y + 2*height + 2*barSpacing, width, height, levels.energyLevel);
+        g2.drawImage(IconImages.energy, x + width + 5, y + 2*height + 2*barSpacing, null);
+        drawStatusBar(g2, x, y + 3*height + 3*barSpacing, width, height, levels.barkLevel);
+        g2.drawImage(IconImages.bark, x + width + 5, y + 3*height + 3*barSpacing, null);
+        drawStatusBar(g2, x, y + 4*height + 4*barSpacing, width, height, levels.affectionLevel);
+        g2.drawImage(IconImages.affection, x + width + 5, y + 4*height + 4*barSpacing, null);
+    }
+    private void drawStatusBar(Graphics2D g2, int x, int y, int width, int height, double level) {
+        g2.drawRect(x, y, width, height);
+        g2.fillRect(x, y, (int)(width * level), height);
     }
 }

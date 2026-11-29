@@ -28,4 +28,10 @@ public class GameEngine {
     public State getState() {
         return state;
     }
+    public AttributeLevels getMontyAttributeLevels() {
+        return Monty.attributeLevels;
+    }
+    public AttributeLevels getBlasiusAttributeLevels() {
+        return Blasius.attributeLevels;
+    }
 }

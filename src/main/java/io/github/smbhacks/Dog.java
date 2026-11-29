@@ -2,26 +2,7 @@ package io.github.smbhacks;
 
 public abstract class Dog {
     // attributes
-    private double hungerLevel;
-    private double boredomLevel;
-    private double energyLevel;
-    private double barkLevel;
-    private double affectionLevel;
-
-    public static class AttributeSettings {
-        // how quickly these attributes deplete/replenish over time
-        public double hungerRate;
-        public double boredomRate;
-        public double energyRate;
-        public double barkRate;
-        public double affectionRate;
-        // threshold values for each attribute that determine the dog's state
-        public double hungerThreshold;
-        public double boredomThreshold;
-        public double energyThreshold;
-        public double barkThreshold;
-        public double affectionThreshold;
-    }
+    protected AttributeLevels attributeLevels = new AttributeLevels();
     private AttributeSettings attributeSettings;
 
     public enum State {
@@ -38,27 +19,43 @@ public abstract class Dog {
     }
 
     protected void init() {
-        hungerLevel = 0.1;
-        boredomLevel = 0.1;
-        energyLevel = 0.8;
-        barkLevel = 0.0;
-        affectionLevel = 0.1;
+        attributeLevels.hungerLevel = 0.1;
+        attributeLevels.boredomLevel = 0.1;
+        attributeLevels.energyLevel = 0.8;
+        attributeLevels.barkLevel = 0.0;
+        attributeLevels.affectionLevel = 0.1;
     }
 
     protected State getState()
     {
-        if(hungerLevel > attributeSettings.hungerThreshold) {
+        if(attributeLevels.hungerLevel > attributeSettings.hungerThreshold) {
             return State.HUNGRY;
-        } else if(boredomLevel > attributeSettings.boredomThreshold) {
+        } else if(attributeLevels.boredomLevel > attributeSettings.boredomThreshold) {
             return State.BORED;
-        } else if(energyLevel < attributeSettings.energyThreshold) {
+        } else if(attributeLevels.energyLevel < attributeSettings.energyThreshold) {
             return State.TIRED;
-        } else if(barkLevel > attributeSettings.barkThreshold) {
+        } else if(attributeLevels.barkLevel > attributeSettings.barkThreshold) {
             return State.BARKING;
-        } else if(affectionLevel > attributeSettings.affectionThreshold) {
+        } else if(attributeLevels.affectionLevel > attributeSettings.affectionThreshold) {
             return State.ACCEPTING_AFFECTION;
         } else {
             return State.NORMAL;
         }
+    }
+
+    public double getHungerLevel() {
+        return attributeLevels.hungerLevel;
+    }
+    public double getBoredomLevel() {
+        return attributeLevels.boredomLevel;
+    }
+    public double getEnergyLevel() {
+        return attributeLevels.energyLevel;
+    }
+    public double getBarkLevel() {
+        return attributeLevels.barkLevel;
+    }
+    public double getAffectionLevel() {
+        return attributeLevels.affectionLevel;
     }
 }
