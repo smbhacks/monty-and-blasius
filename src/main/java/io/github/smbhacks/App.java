@@ -29,9 +29,14 @@ public class App extends JFrame
         setJMenuBar(mb);
 
         CardLayout cardLayout = new CardLayout();
+        GameEngine gameEngine = new GameEngine();
         JPanel mainPanel = new JPanel(cardLayout);
-        mainPanel.add(new MainMenu(), "MainMenu");
-        
+        mainPanel.add(new MainMenuPanel(
+            () -> {gameEngine.startNewGame();cardLayout.show(mainPanel, "Game");},
+            () -> {gameEngine.loadGame(); cardLayout.show(mainPanel, "Game");},
+            () -> System.exit(0)
+        ), "MainMenu");
+        mainPanel.add(new GamePanel(gameEngine), "Game");
         cardLayout.show(mainPanel, "MainMenu");
         add(mainPanel);
     }

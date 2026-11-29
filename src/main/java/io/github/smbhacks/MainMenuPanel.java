@@ -10,12 +10,12 @@ import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
-public class MainMenu extends JPanel 
+public class MainMenuPanel extends JPanel 
 {
     private final Color lightBlueColor = new Color(0xa0, 0xe4, 0xf1);
     private final Color darkGrayColor = new Color(0x40, 0x40, 0x40);
 
-    public MainMenu()
+    public MainMenuPanel(Runnable newGameAction, Runnable loadGameAction, Runnable exitAction)
     {
         super(new GridBagLayout());
         setBackground(lightBlueColor);
@@ -38,6 +38,7 @@ public class MainMenu extends JPanel
         newGameButton.setFont(new Font("Segoe UI", Font.PLAIN, 50));
         newGameButton.setForeground(darkGrayColor);
         newGameButton.setFocusPainted(false);
+        newGameButton.addActionListener(e -> newGameAction.run());
         gbc.gridx = 0;
         gbc.gridy = 1;
         gbc.gridwidth = 1;
@@ -49,6 +50,7 @@ public class MainMenu extends JPanel
         loadGameButton.setFont(new Font("Segoe UI", Font.PLAIN, 50));
         loadGameButton.setForeground(darkGrayColor);
         loadGameButton.setFocusPainted(false);
+        loadGameButton.addActionListener(e -> loadGameAction.run());
         gbc.gridx = 0;
         gbc.gridy = 2;
         gbc.gridwidth = 1;
@@ -60,6 +62,7 @@ public class MainMenu extends JPanel
         exitButton.setFont(new Font("Segoe UI", Font.PLAIN, 50));
         exitButton.setForeground(darkGrayColor);
         exitButton.setFocusPainted(false);
+        exitButton.addActionListener(e -> exitAction.run());
         gbc.gridx = 0;
         gbc.gridy = 3;
         gbc.gridwidth = 1;
