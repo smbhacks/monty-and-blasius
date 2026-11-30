@@ -4,6 +4,7 @@ public abstract class Dog {
     // attributes
     protected AttributeLevels attributeLevels = new AttributeLevels();
     private AttributeSettings attributeSettings;
+    private double angerLevel = 0.5; // calculated from the attributes
 
     public enum State {
         NORMAL,
@@ -59,6 +60,16 @@ public abstract class Dog {
         attributeLevels.affectionLevel += attributeSettings.affectionRate * (AttributeSettings.percentagePerMs * deltaMs);
         clampAttributes();
     }
+    protected void updateAngerLevel() {
+        // if 3 stats are neglected this should be really high
+        double sumLevels = 0.0;
+        sumLevels += attributeLevels.affectionLevel;
+        sumLevels += attributeLevels.barkLevel;
+        sumLevels += attributeLevels.boredomLevel;
+        sumLevels += (1.0 - attributeLevels.energyLevel);
+        sumLevels += attributeLevels.hungerLevel;
+        angerLevel = Clamp.clamp(sumLevels / 3, 0.0, 1.0);
+    }
     public double getHungerLevel() {
         return attributeLevels.hungerLevel;
     }
@@ -73,5 +84,8 @@ public abstract class Dog {
     }
     public double getAffectionLevel() {
         return attributeLevels.affectionLevel;
+    }
+    public double getAngerLevel() {
+        return angerLevel;
     }
 }

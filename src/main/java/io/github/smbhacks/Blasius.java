@@ -24,5 +24,6 @@ public class Blasius extends Dog {
     }
     public void tick(long deltaMs) {
         updateAttributes(deltaMs);
+        updateAngerLevel();
     }   
 }

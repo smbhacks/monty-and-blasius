@@ -31,8 +31,14 @@ public class GameEngine {
     public AttributeLevels getMontyAttributeLevels() {
         return Monty.attributeLevels;
     }
+    public double getMontyAnger() {
+        return Monty.getAngerLevel();
+    }
     public AttributeLevels getBlasiusAttributeLevels() {
         return Blasius.attributeLevels;
+    }
+    public double getBlasiusAnger() {
+        return Blasius.getAngerLevel();
     }
     public void selectDog(String dogName) {
         if(dogName.equals("Monty")) {

@@ -1,8 +1,10 @@
 package io.github.smbhacks;
 
+import java.awt.Color;
 import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.Font;
+import java.awt.GridLayout;
 
 import javax.swing.BorderFactory;
 import javax.swing.Box;
@@ -13,12 +15,15 @@ import javax.swing.JComboBox;
 import javax.swing.JLabel;
 import javax.swing.JList;
 import javax.swing.JPanel;
+import javax.swing.JProgressBar;
 import javax.swing.JScrollPane;
 import javax.swing.ListSelectionModel;
 
 public class GameControlPanel extends JPanel {
     private GameEngine gameEngine;
     private JLabel statusText = new JLabel();
+    JProgressBar montyAngerBar = makeAngerBar();
+    JProgressBar blasiusAngerBar = makeAngerBar();
 
     public GameControlPanel(GameEngine gameEngine) {
         this.gameEngine = gameEngine;
@@ -38,10 +43,35 @@ public class GameControlPanel extends JPanel {
         add(itemScroll);
         add(makeUseBtn(itemList));
 
-        add(Box.createVerticalGlue()); //fills empty space and pushes the label down
+        add(makeAngerMeters(montyAngerBar, blasiusAngerBar));
+
+        add(Box.createVerticalGlue());
         statusText.setFont(new Font("Segoe UI", Font.PLAIN, 25));
         statusText.setAlignmentX(CENTER_ALIGNMENT);
         add(statusText);
+    }
+    private static JProgressBar makeAngerBar() {
+        JProgressBar bar = new JProgressBar(0, 100);
+        bar.setStringPainted(true);
+        bar.setFont(new Font("Segoe UI", Font.BOLD, 18));
+        bar.setForeground(new Color(255, 0, 0));
+        bar.setPreferredSize(new Dimension(0, 40));
+        return bar;
+    }    
+    private JPanel makeAngerMeters(JProgressBar montyBar, JProgressBar blasiusBar) {
+        JPanel metersPanel = new JPanel(new GridLayout(1, 2, 10, 0));
+        metersPanel.setBorder(BorderFactory.createTitledBorder("Anger"));
+        metersPanel.add(wrapWithTitle("Monty", montyBar));
+        metersPanel.add(wrapWithTitle("Blasius", blasiusBar));
+        metersPanel.setMaximumSize(new Dimension(Integer.MAX_VALUE, metersPanel.getPreferredSize().height));
+        metersPanel.setAlignmentX(CENTER_ALIGNMENT);
+        return metersPanel;
+    }
+    private JPanel wrapWithTitle(String title, JProgressBar bar) {
+        JPanel panel = new JPanel(new GridLayout(1, 1));
+        panel.setBorder(BorderFactory.createTitledBorder(title));
+        panel.add(bar);
+        return panel;
     }
     private JComboBox<String> makeDogSelector() {
         JComboBox<String> dogSelect = new JComboBox<>(new String[] {"Monty", "Blasius"});
@@ -83,4 +113,11 @@ public class GameControlPanel extends JPanel {
     public void updateStatusText(String string) {
         statusText.setText(string);
     }
+    public void updateAngerMeters(double montyAnger, double blasiusAnger) {
+        if (gameEngine.getState() != GameEngine.State.RUNNING) {
+            return;
+        }
+        montyAngerBar.setValue((int)Math.round(Clamp.clamp(montyAnger, 0.0, 1.0) * 100));
+        blasiusAngerBar.setValue((int)Math.round(Clamp.clamp(blasiusAnger, 0.0, 1.0) * 100));
+    }    
 }

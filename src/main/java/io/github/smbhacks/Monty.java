@@ -24,5 +24,6 @@ public class Monty extends Dog {
     }
     public void tick(long deltaMs) {
         updateAttributes(deltaMs);
+        updateAngerLevel();
     }
 }

@@ -44,6 +44,7 @@ public class GameCard extends JPanel implements Runnable {
             lastTimeMs = nowMs;
             gameEngine.tick(elapsedMs);
             gamePanel.repaint();
+            controlPanel.updateAngerMeters(gameEngine.getMontyAnger(), gameEngine.getBlasiusAnger());
             long workTimeMs = System.currentTimeMillis() - nowMs;
             long sleepMs = 1000/TARGET_FPS - workTimeMs;            
             if (sleepMs > 0) {
