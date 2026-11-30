@@ -14,6 +14,9 @@ public class GameEngine {
     private Dog selectedDog = Monty;
     private State state = State.NOT_RUNNING;
     private List<Item> inventory = new ArrayList<>();
+    private final List<Action> actions = List.of(
+        new WalkAction()
+    );
 
     public void startNewGame() {
         initAndStart();
@@ -63,8 +66,11 @@ public class GameEngine {
     public List<Item> getInventory() {
         return Collections.unmodifiableList(inventory);
     }
+    public List<Action> getActions() {
+        return actions;
+    }    
     public void useItem(Dog dog, Item item) {
-        item.use(dog);
+        item.interact(dog);
         if(item.isConsumable()) {
             inventory.remove(item);
         }

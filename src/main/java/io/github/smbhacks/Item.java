@@ -1,6 +1,6 @@
 package io.github.smbhacks;
 
-public abstract class Item {
+public abstract class Item implements DogInteraction {
     private int cooldownMs;
     private String name;
     private boolean consumable;
@@ -16,7 +16,6 @@ public abstract class Item {
     public boolean isConsumable() {
         return consumable;
     }
-    public abstract void use(Dog dog);
     @Override 
     public String toString() {
         return name;

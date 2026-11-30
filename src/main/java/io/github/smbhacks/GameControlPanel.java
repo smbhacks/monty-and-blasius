@@ -95,10 +95,16 @@ public class GameControlPanel extends JPanel {
         JPanel actionsPanel = new JPanel();
         actionsPanel.setLayout(new BoxLayout(actionsPanel, BoxLayout.Y_AXIS));
         actionsPanel.setBorder(BorderFactory.createTitledBorder("Actions"));
-        // feed
-//        JButton feedButton = new JButton("Give dog food");
-//        feedButton.addActionListener();
-//        actionsPanel.add(feedButton);
+
+        for (Action action : gameEngine.getActions()) {
+            JButton button = new JButton(action.toString());
+            button.addActionListener(e ->
+                startAction(action.getActivityText(), action.getCooldownMs(), action::interact)
+            );
+            button.setAlignmentX(Component.CENTER_ALIGNMENT);
+            actionControls.add(button);
+            actionsPanel.add(button);
+        }
 
         actionsPanel.setAlignmentX(Component.CENTER_ALIGNMENT);
         return actionsPanel;

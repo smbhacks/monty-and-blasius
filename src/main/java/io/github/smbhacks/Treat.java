@@ -5,7 +5,7 @@ public class Treat extends Item {
         super("Treat", 2000, true);
     }
     @Override
-    public void use(Dog dog) {
+    public void interact(Dog dog) {
         dog.feed(0.2);
         dog.giveAffection(0.4);
         dog.giveEnergy(0.2);
