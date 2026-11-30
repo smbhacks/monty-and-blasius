@@ -11,11 +11,11 @@ public class Blasius extends Dog {
                 barkRate = 0.8;
                 affectionRate = 0.3;
                 // thresholds
-                hungerThreshold = 0.4;
+                hungerThreshold = 0.6;
                 boredomThreshold = 0.7;
                 energyThreshold = 0.3;
                 barkThreshold = 0.4;
-                affectionThreshold = 0.8;
+                affectionThreshold = 0.2;
             }}
         );
     }

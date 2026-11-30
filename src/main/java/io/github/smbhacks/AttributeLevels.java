@@ -1,9 +1,9 @@
 package io.github.smbhacks;
 
 public class AttributeLevels {
-    public double hungerLevel;
-    public double boredomLevel;
+    public double fullnessLevel;
     public double energyLevel;
+    public double affectionLevel;
+    public double boredomLevel;
     public double barkLevel;
-    public double affectionNeededLevel;
 }

@@ -11,11 +11,11 @@ public class Monty extends Dog {
                 barkRate = 0.1;
                 affectionRate = 0.8;
                 // thresholds
-                hungerThreshold = 0.7;
+                hungerThreshold = 0.3;
                 boredomThreshold = 0.4;
                 energyThreshold = 0.1;
                 barkThreshold = 0.7;
-                affectionThreshold = 0.3;
+                affectionThreshold = 0.7;
             }}
         );
     }
