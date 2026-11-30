@@ -19,8 +19,10 @@ public class Monty extends Dog {
             }}
         );
     }
-
     public void init() {
         super.init();
+    }
+    public void tick(long deltaMs) {
+        updateAttributes(deltaMs);
     }
 }

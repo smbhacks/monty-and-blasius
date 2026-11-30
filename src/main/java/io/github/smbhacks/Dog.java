@@ -13,11 +13,9 @@ public abstract class Dog {
         ACCEPTING_AFFECTION,
         BARKING
     }
-
     public Dog(AttributeSettings attributeSettings) {
         this.attributeSettings = attributeSettings;
     }
-
     protected void init() {
         attributeLevels.hungerLevel = 0.1;
         attributeLevels.boredomLevel = 0.1;
@@ -25,7 +23,6 @@ public abstract class Dog {
         attributeLevels.barkLevel = 0.0;
         attributeLevels.affectionLevel = 0.1;
     }
-
     protected State getState()
     {
         if(attributeLevels.hungerLevel > attributeSettings.hungerThreshold) {
@@ -42,7 +39,9 @@ public abstract class Dog {
             return State.NORMAL;
         }
     }
+    protected void updateAttributes(long deltaMs) {
 
+    }    
     public double getHungerLevel() {
         return attributeLevels.hungerLevel;
     }

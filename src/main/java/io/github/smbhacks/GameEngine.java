@@ -5,8 +5,8 @@ public class GameEngine {
         NOT_RUNNING,
         RUNNING
     }
-    private Dog Monty = new Monty();
-    private Dog Blasius = new Blasius();
+    private Monty Monty = new Monty();
+    private Blasius Blasius = new Blasius();
     private Dog selectedDog;
     private State state = State.NOT_RUNNING;
 
@@ -21,10 +21,9 @@ public class GameEngine {
         Blasius.init();
         state = State.RUNNING;
     }
-    public void tick() {
-        if(state == State.RUNNING) {
-            System.out.println("Test");
-        }
+    public void tick(long deltaMs) {
+        Monty.tick(deltaMs);
+        Blasius.tick(deltaMs);
     }
     public State getState() {
         return state;

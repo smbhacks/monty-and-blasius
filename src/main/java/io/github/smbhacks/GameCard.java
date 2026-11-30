@@ -11,6 +11,7 @@ public class GameCard extends JPanel implements Runnable {
     private Dogs2dPanel gamePanel;
     private GameControlPanel controlPanel;
     private final long secondsInDay = 270;
+    final long TARGET_FPS = 60;
     private long secondsLeft;
 
     public GameCard(GameEngine gameEngine) {
@@ -31,19 +32,27 @@ public class GameCard extends JPanel implements Runnable {
         bgmPlayer.playOnce();
         secondsLeft = secondsInDay;
         controlPanel.updateStatusText("Seconds left: " + secondsInDay);
-        Timer timer = new Timer(1000, e -> {
+        Timer secondsTimer = new Timer(1000, e -> {
             secondsLeft--;
             controlPanel.updateStatusText("Seconds left: " + secondsLeft);
         });
-        timer.start();
+        secondsTimer.start();
+        long lastTimeMs = System.currentTimeMillis();
         while (gameEngine.getState() == GameEngine.State.RUNNING) {
-            gameEngine.tick();
+            long nowMs = System.currentTimeMillis();
+            long elapsedMs = nowMs - lastTimeMs;
+            lastTimeMs = nowMs;
+            gameEngine.tick(elapsedMs);
             gamePanel.repaint();
-            try {
-                Thread.sleep(16);
-            } catch (InterruptedException e) {
-                Thread.currentThread().interrupt();
-                break;
+            long workTimeMs = System.currentTimeMillis() - nowMs;
+            long sleepMs = 1000/TARGET_FPS - workTimeMs;            
+            if (sleepMs > 0) {
+                try {
+                    Thread.sleep(sleepMs);
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                    break;
+                }
             }
         }
         bgmPlayer.stop();
