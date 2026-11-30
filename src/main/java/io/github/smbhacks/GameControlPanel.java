@@ -5,6 +5,9 @@ import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.GridLayout;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Consumer;
 
 import javax.swing.BorderFactory;
 import javax.swing.Box;
@@ -12,18 +15,24 @@ import javax.swing.BoxLayout;
 import javax.swing.DefaultListModel;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
+import javax.swing.JComponent;
 import javax.swing.JLabel;
 import javax.swing.JList;
 import javax.swing.JPanel;
 import javax.swing.JProgressBar;
 import javax.swing.JScrollPane;
 import javax.swing.ListSelectionModel;
+import javax.swing.Timer;
 
 public class GameControlPanel extends JPanel {
     private GameEngine gameEngine;
     private JLabel statusText = new JLabel();
-    JProgressBar montyAngerBar = makeAngerBar();
-    JProgressBar blasiusAngerBar = makeAngerBar();
+    private JProgressBar montyAngerBar = makeAngerBar();
+    private JProgressBar blasiusAngerBar = makeAngerBar();
+    private List<JComponent> actionControls = new ArrayList<>();
+    private JProgressBar cooldownBar = makeCooldownBar();
+    private Timer cooldownTimer;
+    private DefaultListModel<Item> inventoryItemModel = new DefaultListModel<>();
 
     public GameControlPanel(GameEngine gameEngine) {
         this.gameEngine = gameEngine;
@@ -31,7 +40,7 @@ public class GameControlPanel extends JPanel {
         setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
         add(makeDogSelector());
         add(makeActionList());
-        JList<String> itemList = makeItemList();       
+        JList<Item> itemList = makeItemList();       
         JScrollPane itemScroll = new JScrollPane(itemList);
         itemScroll.setBorder(BorderFactory.createCompoundBorder(
             BorderFactory.createTitledBorder("Inventory"),
@@ -41,10 +50,9 @@ public class GameControlPanel extends JPanel {
         itemScroll.setMaximumSize(new Dimension(Integer.MAX_VALUE, itemScroll.getPreferredSize().height));
         itemScroll.setAlignmentX(CENTER_ALIGNMENT);
         add(itemScroll);
-        add(makeUseBtn(itemList));
-
+        add(makeUseBtn(itemList, inventoryItemModel));
+        add(cooldownBar);
         add(makeAngerMeters(montyAngerBar, blasiusAngerBar));
-
         add(Box.createVerticalGlue());
         statusText.setFont(new Font("Segoe UI", Font.PLAIN, 25));
         statusText.setAlignmentX(CENTER_ALIGNMENT);
@@ -87,29 +95,75 @@ public class GameControlPanel extends JPanel {
         JPanel actionsPanel = new JPanel();
         actionsPanel.setLayout(new BoxLayout(actionsPanel, BoxLayout.Y_AXIS));
         actionsPanel.setBorder(BorderFactory.createTitledBorder("Actions"));
-        JButton feedButton = new JButton("Feed");
-        feedButton.addActionListener(e -> System.out.println("Teszt"));
-        actionsPanel.add(feedButton);
+        // feed
+//        JButton feedButton = new JButton("Give dog food");
+//        feedButton.addActionListener();
+//        actionsPanel.add(feedButton);
+
         actionsPanel.setAlignmentX(Component.CENTER_ALIGNMENT);
         return actionsPanel;
     }
-    private JButton makeUseBtn(JList<String> itemList) {
+    private JProgressBar makeCooldownBar() {
+        JProgressBar bar = new JProgressBar(0, 100);
+        bar.setStringPainted(true);
+        bar.setString("Ready");
+        bar.setMaximumSize(new Dimension(Integer.MAX_VALUE, 25));
+        bar.setAlignmentX(CENTER_ALIGNMENT);
+        return bar;
+    }
+    private JButton makeUseBtn(JList<Item> itemList, DefaultListModel<Item> listModel) {
         JButton useButton = new JButton("Use");
         useButton.addActionListener(e -> {
-            String item = itemList.getSelectedValue();
+            Item item = itemList.getSelectedValue();
+            if (item == null) {
+                return;
+            }
+            startAction("Using " + item, item.getCooldownMs(), dog -> gameEngine.useItem(dog, item));
         });
         useButton.setAlignmentX(Component.CENTER_ALIGNMENT);
+        actionControls.add(useButton);
+        actionControls.add(itemList);
         return useButton;
-    }
-    private JList<String> makeItemList() {
-        DefaultListModel<String> itemModel = new DefaultListModel<>();
-        itemModel.addElement("Ball");
-        itemModel.addElement("Treat");
-        JList<String> itemList = new JList<>(itemModel);
-        itemList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);      
+    }   
+    private void startAction(String name, int cooldownMs, Consumer<Dog> effect) {
+        Dog dog = gameEngine.getSelectedDog();
+        setActionControlsEnabled(false);
+        long startMs = System.currentTimeMillis();
+        cooldownBar.setValue(100);
+        cooldownBar.setString(String.format("%s... %.1fs", name, cooldownMs / 1000.0));
+        cooldownTimer = new Timer(16, e -> {
+            long remainingMs = cooldownMs - (System.currentTimeMillis() - startMs);
+            if (remainingMs <= 0) {
+                cooldownTimer.stop();
+                effect.accept(dog);
+                refreshInventory();
+                cooldownBar.setValue(0);
+                cooldownBar.setString("Ready");
+                setActionControlsEnabled(true);
+                return;
+            }
+            cooldownBar.setValue((int)(100*remainingMs/cooldownMs));
+            cooldownBar.setString(String.format("%s... %.1fs", name, remainingMs / 1000.0));
+        });
+        cooldownTimer.start();
+    }    
+    private void setActionControlsEnabled(boolean enabled) {
+        for (JComponent control : actionControls) {
+            control.setEnabled(enabled);
+        }
+    }    
+    private JList<Item> makeItemList() {
+        JList<Item> itemList = new JList<>(inventoryItemModel);
+        itemList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         itemList.setAlignmentX(Component.CENTER_ALIGNMENT);
-        return itemList;  
+        return itemList;
     }
+    public void refreshInventory() {
+        inventoryItemModel.clear();
+        for (Item item : gameEngine.getInventory()) {
+            inventoryItemModel.addElement(item);
+        }
+    }    
     public void updateStatusText(String string) {
         statusText.setText(string);
     }

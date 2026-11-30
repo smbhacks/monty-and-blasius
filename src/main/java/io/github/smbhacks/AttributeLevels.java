@@ -5,5 +5,5 @@ public class AttributeLevels {
     public double boredomLevel;
     public double energyLevel;
     public double barkLevel;
-    public double affectionLevel;
+    public double affectionNeededLevel;
 }

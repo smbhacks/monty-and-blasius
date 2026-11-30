@@ -81,7 +81,7 @@ public class Dogs2dPanel extends JPanel {
         g2.drawImage(IconImages.energy, x + width + 5, y + 2*height + 2*barSpacing, null);
         drawStatusBar(g2, x, y + 3*height + 3*barSpacing, width, height, levels.barkLevel);
         g2.drawImage(IconImages.bark, x + width + 5, y + 3*height + 3*barSpacing, null);
-        drawStatusBar(g2, x, y + 4*height + 4*barSpacing, width, height, levels.affectionLevel);
+        drawStatusBar(g2, x, y + 4*height + 4*barSpacing, width, height, levels.affectionNeededLevel);
         g2.drawImage(IconImages.affection, x + width + 5, y + 4*height + 4*barSpacing, null);
     }
     private void drawStatusBar(Graphics2D g2, int x, int y, int width, int height, double level) {

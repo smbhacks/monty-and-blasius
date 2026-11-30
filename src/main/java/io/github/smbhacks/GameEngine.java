@@ -1,5 +1,9 @@
 package io.github.smbhacks;
 
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
 public class GameEngine {
     public enum State {
         NOT_RUNNING,
@@ -7,8 +11,9 @@ public class GameEngine {
     }
     private Monty Monty = new Monty();
     private Blasius Blasius = new Blasius();
-    private Dog selectedDog;
+    private Dog selectedDog = Monty;
     private State state = State.NOT_RUNNING;
+    private List<Item> inventory = new ArrayList<>();
 
     public void startNewGame() {
         initAndStart();
@@ -17,6 +22,10 @@ public class GameEngine {
         initAndStart();
     }
     private void initAndStart() {
+        inventory.clear();
+        inventory.add(new DogFood());
+        inventory.add(new Treat());
+        inventory.add(new Treat());
         Monty.init();
         Blasius.init();
         state = State.RUNNING;
@@ -40,6 +49,9 @@ public class GameEngine {
     public double getBlasiusAnger() {
         return Blasius.getAngerLevel();
     }
+    public Dog getSelectedDog() {
+        return selectedDog;
+    }
     public void selectDog(String dogName) {
         if(dogName.equals("Monty")) {
             selectedDog = Monty;
@@ -48,4 +60,13 @@ public class GameEngine {
             selectedDog = Blasius;
         }
     }
+    public List<Item> getInventory() {
+        return Collections.unmodifiableList(inventory);
+    }
+    public void useItem(Dog dog, Item item) {
+        item.use(dog);
+        if(item.isConsumable()) {
+            inventory.remove(item);
+        }
+    }    
 }

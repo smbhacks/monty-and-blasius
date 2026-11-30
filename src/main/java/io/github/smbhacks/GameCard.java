@@ -23,6 +23,7 @@ public class GameCard extends JPanel implements Runnable {
         add(controlPanel, BorderLayout.EAST);
     }
     public void startCardThread() {
+        controlPanel.refreshInventory();
         Thread thread = new Thread(this);
         thread.start();
     }
