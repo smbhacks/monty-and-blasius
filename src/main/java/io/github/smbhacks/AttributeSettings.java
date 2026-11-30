@@ -13,4 +13,9 @@ public class AttributeSettings {
     public double energyThreshold;
     public double barkThreshold;
     public double affectionThreshold;
+    // how much percentage should increase for every Ms with a rate of 1.0
+    // with 270 seconds, this means a rate of 1.0 fills a level up 10 times in an ingame day
+    public static double percentagePerMs = 1D/27000;
+    // multiplies initial rates in Dog constructor with this for tuning
+    public static double initRateMultiplier = 0.3;
 }
