@@ -12,17 +12,19 @@ public class GameCard extends JPanel implements Runnable {
     private GameControlPanel controlPanel;
     final long TARGET_FPS = 60;
     private Thread gameThread;
+    private Runnable onGameOver;
 
-    public GameCard(GameEngine gameEngine) {
+    public GameCard(GameEngine gameEngine, Runnable onGameOver) {
         setLayout(new BorderLayout());
         this.gameEngine = gameEngine;
+        this.onGameOver = onGameOver;
         this.gamePanel = new Dogs2dPanel(gameEngine);
         this.controlPanel = new GameControlPanel(gameEngine);
         add(gamePanel, BorderLayout.CENTER);
         add(controlPanel, BorderLayout.EAST);
     }
     public void startCardThread() {
-        controlPanel.refreshInventory();
+        controlPanel.resetForNewDay();
         gameThread = new Thread(this);
         gameThread.start();
     }
@@ -54,6 +56,10 @@ public class GameCard extends JPanel implements Runnable {
             }
             gamePanel.repaint();
             controlPanel.updateAngerMeters(gameEngine.getMontyAnger(), gameEngine.getBlasiusAnger());
+            if (gameEngine.isGameOver()) {
+                gameEngine.stop();
+                onGameOver.run();
+            }
             long workTimeMs = System.currentTimeMillis() - nowMs;
             long sleepMs = 1000/TARGET_FPS - workTimeMs;
             if (sleepMs > 0) {
@@ -67,6 +73,7 @@ public class GameCard extends JPanel implements Runnable {
         }
         statusTimer.stop();
         bgmPlayer.stop();
+        bgmPlayer.close();
     }    
     private void startNextDay() {
         gameEngine.startNextDay();    

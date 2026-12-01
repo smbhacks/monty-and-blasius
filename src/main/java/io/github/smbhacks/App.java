@@ -13,7 +13,8 @@ public class App extends JFrame
 {
     private CardLayout cardLayout = new CardLayout();
     private GameEngine gameEngine = new GameEngine();
-    private GameCard gameCard = new GameCard(gameEngine);
+    private GameCard gameCard = new GameCard(gameEngine, this::showGameOver);
+    private GameOverCard gameOverCard = new GameOverCard(this::startNewGame, () -> System.exit(0));
     private JPanel mainPanel = new JPanel(cardLayout);
     public App()
     {
@@ -43,6 +44,7 @@ public class App extends JFrame
             () -> System.exit(0)
         ), "MainMenu");
         mainPanel.add(gameCard, "Game");
+        mainPanel.add(gameOverCard, "GameOver");
         cardLayout.show(mainPanel, "MainMenu");
         add(mainPanel);
     }
@@ -80,6 +82,15 @@ public class App extends JFrame
     private void showGameCard() {
         gameCard.startCardThread();
         cardLayout.show(mainPanel, "Game");
+    }
+    private void showGameOver() {
+        try {
+            GameEngine.deleteSaveFile();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        gameOverCard.showResult(gameEngine.getAngryDogName(), gameEngine.getDaysSurvived());
+        cardLayout.show(mainPanel, "GameOver");
     }
     public static void main(String[] args)
     {

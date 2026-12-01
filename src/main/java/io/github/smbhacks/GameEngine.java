@@ -92,6 +92,15 @@ public class GameEngine implements Serializable {
     public boolean isDayOver() {
         return msLeftInDay <= 0;
     }
+    public boolean isGameOver() {
+        return Monty.getAngerLevel() >= 1.0 || Blasius.getAngerLevel() >= 1.0;
+    }
+    public String getAngryDogName() {
+        return Monty.getAngerLevel() >= Blasius.getAngerLevel() ? "Monty" : "Blasius";
+    }
+    public int getDaysSurvived() {
+        return day - 1; // the current day wasn't finished
+    }
     public State getState() {
         return state;
     }
@@ -144,5 +153,8 @@ public class GameEngine implements Serializable {
     }
     public static boolean hasSaveFile() {
         return Files.exists(SAVE_PATH);
+    }
+    public static void deleteSaveFile() throws IOException {
+        Files.deleteIfExists(SAVE_PATH);
     }
 }
