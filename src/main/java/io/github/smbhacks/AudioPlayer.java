@@ -26,20 +26,24 @@ public class AudioPlayer {
 
     public void playLoop() {
         if (clip != null) {
+            clip.stop();
+            clip.flush();            
             clip.setFramePosition(0);
             clip.loop(Clip.LOOP_CONTINUOUSLY);
         }
     }
 
     public void playOnce() {
-        if (clip != null) {
-            clip.setFramePosition(0);
-            clip.start();
+    if (clip != null) {
+        clip.stop();
+        clip.flush();
+        clip.setFramePosition(0);
+        clip.start();
         }
     }
-
+      
     public void stop() {
-        if (clip != null && clip.isRunning()) {
+        if (clip != null) {
             clip.stop();
         }
     }

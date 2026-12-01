@@ -180,4 +180,13 @@ public class GameControlPanel extends JPanel {
         montyAngerBar.setValue((int)Math.round(Clamp.clamp(montyAnger, 0.0, 1.0) * 100));
         blasiusAngerBar.setValue((int)Math.round(Clamp.clamp(blasiusAnger, 0.0, 1.0) * 100));
     }    
+    public void resetForNewDay() {
+        if (cooldownTimer != null) {
+            cooldownTimer.stop();
+        }
+        cooldownBar.setValue(0);
+        cooldownBar.setString("Ready");
+        setActionControlsEnabled(true);
+        refreshInventory();
+    }    
 }

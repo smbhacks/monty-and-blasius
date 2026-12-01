@@ -5,6 +5,7 @@ public abstract class Dog {
     protected AttributeLevels attributeLevels = new AttributeLevels();
     private AttributeSettings attributeSettings;
     private double angerLevel = 0.5; // calculated from the attributes
+    private double rateMultiplier = 1.0;
 
     public enum State {
         NORMAL,
@@ -53,11 +54,12 @@ public abstract class Dog {
         attributeLevels.affectionLevel = Clamp.clamp(attributeLevels.affectionLevel, 0.0, 1.0);
     }
     protected void updateAttributes(long deltaMs) {
-        attributeLevels.fullnessLevel -= attributeSettings.hungerRate * (AttributeSettings.percentagePerMs * deltaMs);
-        attributeLevels.boredomLevel += attributeSettings.boredomRate * (AttributeSettings.percentagePerMs * deltaMs);
-        attributeLevels.energyLevel -= attributeSettings.energyRate * (AttributeSettings.percentagePerMs * deltaMs);
-        attributeLevels.barkLevel += attributeSettings.barkRate * (AttributeSettings.percentagePerMs * deltaMs);
-        attributeLevels.affectionLevel -= attributeSettings.affectionRate * (AttributeSettings.percentagePerMs * deltaMs);
+        double step = AttributeSettings.percentagePerMs * deltaMs * rateMultiplier;
+        attributeLevels.fullnessLevel -= attributeSettings.hungerRate * step;
+        attributeLevels.boredomLevel += attributeSettings.boredomRate * step;
+        attributeLevels.energyLevel -= attributeSettings.energyRate * step;
+        attributeLevels.barkLevel += attributeSettings.barkRate * step;
+        attributeLevels.affectionLevel -= attributeSettings.affectionRate * step;
         clampAttributes();
     }
     protected void updateAngerLevel() {
@@ -103,4 +105,7 @@ public abstract class Dog {
     public double getAngerLevel() {
         return angerLevel;
     }
+    public void setRateMultiplier(double rateMultiplier) {
+        this.rateMultiplier = rateMultiplier;
+    }    
 }
