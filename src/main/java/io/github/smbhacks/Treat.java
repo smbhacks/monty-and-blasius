@@ -6,9 +6,8 @@ public class Treat extends Item {
     }
     @Override
     public void interact(Dog dog) {
-        dog.feed(0.2);
-        dog.giveAffection(0.4);
-        dog.giveEnergy(0.2);
-        dog.calmDownFromBarking(1.0);
+        dog.giveAffection(0.2);
+        dog.feed(0.1);
+        dog.calmDownFromBarking(0.1);
     }
 }

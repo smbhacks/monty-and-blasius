@@ -92,8 +92,7 @@ public class GameControlPanel extends JPanel {
         return dogSelect;     
     } 
     private JPanel makeActionList() {
-        JPanel actionsPanel = new JPanel();
-        actionsPanel.setLayout(new BoxLayout(actionsPanel, BoxLayout.Y_AXIS));
+        JPanel actionsPanel = new JPanel(new GridLayout(0, 3, 5, 5));
         actionsPanel.setBorder(BorderFactory.createTitledBorder("Actions"));
 
         for (Action action : gameEngine.getActions()) {
@@ -106,6 +105,7 @@ public class GameControlPanel extends JPanel {
             actionsPanel.add(button);
         }
 
+        actionsPanel.setMaximumSize(new Dimension(Integer.MAX_VALUE, actionsPanel.getPreferredSize().height));
         actionsPanel.setAlignmentX(Component.CENTER_ALIGNMENT);
         return actionsPanel;
     }

@@ -15,7 +15,11 @@ public class GameEngine {
     private State state = State.NOT_RUNNING;
     private List<Item> inventory = new ArrayList<>();
     private final List<Action> actions = List.of(
-        new WalkAction()
+        new WalkAction(),
+        new FetchAction(),
+        new PetAction(),
+        new TrickAction(),
+        new SleepAction()
     );
 
     public void startNewGame() {
@@ -27,8 +31,13 @@ public class GameEngine {
     private void initAndStart() {
         inventory.clear();
         inventory.add(new DogFood());
+        inventory.add(new DogFood());
+        inventory.add(new DogFood());
         inventory.add(new Treat());
         inventory.add(new Treat());
+        inventory.add(new Bone());
+        inventory.add(new Bone());
+        inventory.add(new ChewToy());
         Monty.init();
         Blasius.init();
         state = State.RUNNING;
