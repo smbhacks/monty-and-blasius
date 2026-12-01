@@ -9,14 +9,6 @@ public abstract class Dog implements Serializable {
     private double angerLevel = 0.5; // calculated from the attributes
     private double rateMultiplier = 1.0;
 
-    public enum State {
-        NORMAL,
-        HUNGRY,
-        BORED,
-        TIRED,
-        ACCEPTING_AFFECTION,
-        BARKING
-    }
     public Dog(AttributeSettings attributeSettings) {
         this.attributeSettings = attributeSettings;
         this.attributeSettings.hungerRate = Clamp.clamp(attributeSettings.hungerRate * AttributeSettings.initRateMultiplier, 0.0, 1.0);
@@ -31,22 +23,6 @@ public abstract class Dog implements Serializable {
         attributeLevels.energyLevel = 0.8;
         attributeLevels.barkLevel = 0.0;
         attributeLevels.affectionLevel = 0.9;
-    }
-    protected State getState()
-    {
-        if(attributeLevels.fullnessLevel < attributeSettings.hungerThreshold) {
-            return State.HUNGRY;
-        } else if(attributeLevels.boredomLevel > attributeSettings.boredomThreshold) {
-            return State.BORED;
-        } else if(attributeLevels.energyLevel < attributeSettings.energyThreshold) {
-            return State.TIRED;
-        } else if(attributeLevels.barkLevel > attributeSettings.barkThreshold) {
-            return State.BARKING;
-        } else if(attributeLevels.affectionLevel < attributeSettings.affectionThreshold) {
-            return State.ACCEPTING_AFFECTION;
-        } else {
-            return State.NORMAL;
-        }
     }
     private void clampAttributes() {
         attributeLevels.fullnessLevel = Clamp.clamp(attributeLevels.fullnessLevel, 0.0, 1.0);
