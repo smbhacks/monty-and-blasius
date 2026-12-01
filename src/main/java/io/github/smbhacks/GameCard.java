@@ -11,6 +11,7 @@ public class GameCard extends JPanel implements Runnable {
     private Dogs2dPanel gamePanel;
     private GameControlPanel controlPanel;
     final long TARGET_FPS = 60;
+    private Thread gameThread;
 
     public GameCard(GameEngine gameEngine) {
         setLayout(new BorderLayout());
@@ -22,8 +23,16 @@ public class GameCard extends JPanel implements Runnable {
     }
     public void startCardThread() {
         controlPanel.refreshInventory();
-        Thread thread = new Thread(this);
-        thread.start();
+        gameThread = new Thread(this);
+        gameThread.start();
+    }
+    public void stopCardThread() {
+        gameEngine.stop();
+        if (gameThread != null) {
+            try {
+                gameThread.join(1000); //wait a bit so that the game engine stops the current tick
+            } catch(InterruptedException e) {}
+        }
     }
     @Override
     public void run() {

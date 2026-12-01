@@ -2,22 +2,23 @@ package io.github.smbhacks;
 
 public class Monty extends Dog {
     public Monty() {
-        super(
-            new AttributeSettings() {{
-                // rates
-                hungerRate = 0.3;
-                boredomRate = 0.5;
-                energyRate = 0.2;
-                barkRate = 0.1;
-                affectionRate = 0.8;
-                // thresholds
-                hungerThreshold = 0.3;
-                boredomThreshold = 0.4;
-                energyThreshold = 0.1;
-                barkThreshold = 0.7;
-                affectionThreshold = 0.7;
-            }}
-        );
+        super(makeSettings());
+    }
+    private static AttributeSettings makeSettings() {
+        AttributeSettings settings = new AttributeSettings();
+        // rates
+        settings.hungerRate = 0.3;
+        settings.boredomRate = 0.5;
+        settings.energyRate = 0.2;
+        settings.barkRate = 0.1;
+        settings.affectionRate = 0.8;
+        // thresholds
+        settings.hungerThreshold = 0.3;
+        settings.boredomThreshold = 0.4;
+        settings.energyThreshold = 0.1;
+        settings.barkThreshold = 0.7;
+        settings.affectionThreshold = 0.7;
+        return settings;
     }
     public void init() {
         super.init();

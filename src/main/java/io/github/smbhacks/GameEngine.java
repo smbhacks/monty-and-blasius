@@ -1,10 +1,18 @@
 package io.github.smbhacks;
 
+import java.io.BufferedInputStream;
+import java.io.BufferedOutputStream;
+import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
+import java.io.Serializable;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-public class GameEngine {
+public class GameEngine implements Serializable {
     public enum State {
         NOT_RUNNING,
         RUNNING
@@ -12,9 +20,9 @@ public class GameEngine {
     private Monty Monty = new Monty();
     private Blasius Blasius = new Blasius();
     private Dog selectedDog = Monty;
-    private State state = State.NOT_RUNNING;
+    private volatile State state = State.NOT_RUNNING;
     private List<Item> inventory = new ArrayList<>();
-    public static final long DAY_LENGTH_MS = 4 * 1000;
+    public static final long DAY_LENGTH_MS = 270 * 1000;
     public static final double RATE_INCREASE_PER_DAY = 0.05;
     private volatile int day = 1;
     private volatile long msLeftInDay = DAY_LENGTH_MS;    
@@ -25,13 +33,28 @@ public class GameEngine {
         new TrickAction(),
         new SleepAction()
     );
+    public static final Path SAVE_PATH = Path.of(System.getProperty("user.home"), "monty-and-blasius.sav");
 
     public void startNewGame() {
         day = 1;
         initAndStart();
     }
-    public void loadGame() {
-        initAndStart();
+    public void loadGame() throws IOException, ClassNotFoundException {
+        GameEngine saved;
+        try (ObjectInputStream in = new ObjectInputStream(
+                new BufferedInputStream(Files.newInputStream(SAVE_PATH)))) {
+            saved = (GameEngine)in.readObject();
+        };
+        Monty = saved.Monty;
+        Blasius = saved.Blasius;
+        selectedDog = Monty;
+        inventory = saved.inventory;
+        day = saved.day;
+        msLeftInDay = saved.msLeftInDay;
+        state = State.RUNNING;
+    }
+    public void stop() {
+        state = State.NOT_RUNNING;
     }
     private void initAndStart() {
         startDay();
@@ -113,4 +136,13 @@ public class GameEngine {
             inventory.remove(item);
         }
     }    
+    public void saveGame() throws IOException {
+        try (ObjectOutputStream out = new ObjectOutputStream(
+                new BufferedOutputStream(Files.newOutputStream(SAVE_PATH)))) {
+            out.writeObject(this);
+        }
+    }
+    public static boolean hasSaveFile() {
+        return Files.exists(SAVE_PATH);
+    }
 }

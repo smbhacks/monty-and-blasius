@@ -4,8 +4,10 @@ import javax.swing.JFrame;
 import javax.swing.JMenu;
 import javax.swing.JMenuBar;
 import javax.swing.JMenuItem;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import java.awt.CardLayout;
+import java.io.IOException;
 
 public class App extends JFrame
 {
@@ -20,10 +22,13 @@ public class App extends JFrame
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setResizable(false);
 
-        JMenuItem miExit = new JMenuItem("Exit");
+        JMenuItem miExit = new JMenuItem("Exit without saving");
         miExit.addActionListener(e -> System.exit(0));
+        JMenuItem miSaveExit = new JMenuItem("Save & Exit");
+        miSaveExit.addActionListener(e -> saveAndExit());
         JMenu mGame = new JMenu("Game");
         mGame.add(miExit);
+        mGame.add(miSaveExit);        
         JMenuItem mAbout = new JMenuItem("About");
         JMenu mHelp = new JMenu("Help");
         mHelp.add(mAbout);
@@ -33,16 +38,46 @@ public class App extends JFrame
         setJMenuBar(mb);
 
         mainPanel.add(new MainMenuCard(
-            this::switchToGameCard,
-            () -> System.exit(0),
+            this::startNewGame,
+            this::loadGame,
             () -> System.exit(0)
         ), "MainMenu");
         mainPanel.add(gameCard, "Game");
         cardLayout.show(mainPanel, "MainMenu");
         add(mainPanel);
     }
-    private void switchToGameCard() {
+    private void startNewGame() {
         gameEngine.startNewGame();
+        showGameCard();
+    }
+    private void loadGame() {
+        if (!GameEngine.hasSaveFile()) {
+            JOptionPane.showMessageDialog(this, "No save file found");
+            return;
+        }
+        try {
+            gameEngine.loadGame();
+        } catch (IOException | ClassNotFoundException e) {
+            e.printStackTrace();
+            JOptionPane.showMessageDialog(this, "Could not load the save:\n" + e.getMessage());
+            return;
+        }
+        showGameCard();
+    }
+    private void saveAndExit() {
+        if (gameEngine.getState() == GameEngine.State.RUNNING) {
+            gameCard.stopCardThread();
+            try {
+                gameEngine.saveGame();
+            } catch (IOException e) {
+                e.printStackTrace();
+                JOptionPane.showMessageDialog(this, "Could not save:\n" + e.getMessage());
+                return;
+            }
+        }
+        System.exit(0);
+    }    
+    private void showGameCard() {
         gameCard.startCardThread();
         cardLayout.show(mainPanel, "Game");
     }

@@ -1,6 +1,8 @@
 package io.github.smbhacks;
 
-public class AttributeLevels {
+import java.io.Serializable;
+
+public class AttributeLevels implements Serializable {
     public double fullnessLevel;
     public double energyLevel;
     public double affectionLevel;

@@ -1,5 +1,7 @@
 package io.github.smbhacks;
 
-public interface DogInteraction {
+import java.io.Serializable;
+
+public interface DogInteraction extends Serializable {
     public void interact(Dog dog);
 }

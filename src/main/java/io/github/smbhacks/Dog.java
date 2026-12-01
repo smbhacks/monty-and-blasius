@@ -1,6 +1,8 @@
 package io.github.smbhacks;
 
-public abstract class Dog {
+import java.io.Serializable;
+
+public abstract class Dog implements Serializable {
     // attributes
     protected AttributeLevels attributeLevels = new AttributeLevels();
     private AttributeSettings attributeSettings;

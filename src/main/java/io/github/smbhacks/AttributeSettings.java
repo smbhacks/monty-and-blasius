@@ -1,6 +1,8 @@
 package io.github.smbhacks;
 
-public class AttributeSettings {
+import java.io.Serializable;
+
+public class AttributeSettings implements Serializable {
     // how quickly these attributes deplete/replenish over time
     public double hungerRate;
     public double boredomRate;
